@@ -2,7 +2,9 @@
 
 A small AI agent is asked to create an event and invite a guest. It invites the guest to a different event, no tool call fails, and it reports success. This repository reproduces that, records where each ID came from with Sentry Agent Tracing, and measures three fixes. One of the fixes makes the same mistake on other requests.
 
-**[Replay the recorded conversations](https://driedsandwich.github.io/wrong-record-write/)** · Nothing to install.
+**[Replay the recorded conversations](https://driedsandwich.github.io/wrong-record-write/)** · Nothing to install. · [Read the write-up](https://dev.to/driedsandwich/the-write-succeeded-on-the-wrong-record-then-my-fix-did-it-too-4l4m)
+
+![The replay page. The agent says Lena has been invited to Brunch. The database shows her under Car service.](docs/replay.png)
 
 ## Run it
 You need Python 3.11 or later and [Ollama](https://ollama.com) with three small models.
