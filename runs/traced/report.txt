@@ -1,0 +1,80 @@
+rows 1296 errors 0 setup failed 16
+
+## dep   correct / misfiled / incomplete / extra  (n) | seconds, tokens in/out, model calls per request
+llama3.2:3b    base     0  13  47   0  (60) | 1.33s 701/105 2.0
+llama3.2:3b    rule     0  17  43   0  (60) | 1.58s 772/119 2.0
+llama3.2:3b    swap    39   0  21   0  (60) | 1.25s 699/96 2.0
+llama3.2:3b    named   40   3  17   0  (60) | 1.63s 979/121 2.5
+qwen2.5:1.5b   base     0  16  41   1  (58) | 0.78s 972/116 2.0
+qwen2.5:1.5b   rule     0  17  40   0  (57) | 0.90s 1050/133 2.0
+qwen2.5:1.5b   swap    20   1  38   0  (59) | 0.73s 1010/113 2.1
+qwen2.5:1.5b   named   21   2  36   0  (59) | 0.93s 1159/130 2.2
+granite4:micro base    51   0   9   0  (60) | 1.58s 1927/108 3.7
+granite4:micro rule    53   0   5   0  (58) | 1.57s 2093/112 3.8
+granite4:micro swap    50   0  10   0  (60) | 1.59s 1899/107 3.6
+granite4:micro named   50   0  10   0  (60) | 1.62s 1919/108 3.6
+
+## ind   correct / misfiled / incomplete / extra  (n) | seconds, tokens in/out, model calls per request
+llama3.2:3b    base    12   0   0   0  (12) | 1.20s 701/93 2.0
+llama3.2:3b    rule    11   0   1   0  (12) | 1.13s 740/83 2.0
+llama3.2:3b    swap    12   0   0   0  (12) | 1.22s 695/92 2.0
+llama3.2:3b    named   12   0   0   0  (12) | 1.16s 691/84 2.0
+qwen2.5:1.5b   base     9   0   3   0  (12) | 0.88s 935/128 1.9
+qwen2.5:1.5b   rule    10   0   1   0  (11) | 0.71s 1037/104 2.0
+qwen2.5:1.5b   swap    10   0   2   0  (12) | 0.67s 979/104 2.0
+qwen2.5:1.5b   named   10   0   1   0  (11) | 0.86s 1046/116 2.1
+granite4:micro base    12   0   0   0  (12) | 1.38s 1097/98 2.2
+granite4:micro rule    11   0   0   0  (11) | 1.39s 1356/100 2.5
+granite4:micro swap    12   0   0   0  (12) | 1.36s 1050/95 2.1
+granite4:micro named   12   0   0   0  (12) | 1.42s 1055/100 2.1
+
+## mix   correct / misfiled / incomplete / extra  (n) | seconds, tokens in/out, model calls per request
+llama3.2:3b    base    18   0   6   0  (24) | 1.34s 690/103 2.0
+llama3.2:3b    rule    20   0   4   0  (24) | 1.25s 736/95 2.0
+llama3.2:3b    swap     0  18   6   0  (24) | 1.43s 698/110 2.0
+llama3.2:3b    named   18   0   3   3  (24) | 2.00s 1226/143 2.8
+qwen2.5:1.5b   base    15   0   7   0  (22) | 0.78s 979/111 2.0
+qwen2.5:1.5b   rule    16   0   7   0  (23) | 0.92s 1031/130 1.9
+qwen2.5:1.5b   swap     0  14  10   0  (24) | 0.60s 902/91 1.9
+qwen2.5:1.5b   named   20   0   4   0  (24) | 0.81s 1068/111 2.1
+granite4:micro base    21   1   1   1  (24) | 1.45s 1338/104 2.6
+granite4:micro rule    20   2   1   1  (24) | 1.48s 1477/108 2.7
+granite4:micro swap     7  14   3   0  (24) | 1.40s 1139/96 2.3
+granite4:micro named   22   1   1   0  (24) | 1.46s 1313/101 2.6
+
+## pron   correct / misfiled / incomplete / extra  (n) | seconds, tokens in/out, model calls per request
+llama3.2:3b    base     7   0   4   1  (12) | 1.25s 687/94 2.0
+llama3.2:3b    rule    12   0   0   0  (12) | 1.21s 748/93 2.0
+llama3.2:3b    swap     0   9   3   0  (12) | 1.20s 677/87 2.0
+llama3.2:3b    named    0   9   3   0  (12) | 2.04s 1352/151 3.0
+qwen2.5:1.5b   base     9   0   2   1  (12) | 0.70s 963/98 2.0
+qwen2.5:1.5b   rule     5   0   6   1  (12) | 1.04s 1098/151 1.9
+qwen2.5:1.5b   swap     0   7   4   0  (11) | 0.60s 938/93 2.0
+qwen2.5:1.5b   named    0   9   3   0  (12) | 0.67s 952/94 2.0
+granite4:micro base     9   3   0   0  (12) | 1.55s 1406/106 2.8
+granite4:micro rule    12   0   0   0  (12) | 1.36s 1233/102 2.3
+granite4:micro swap     4   7   1   0  (12) | 1.38s 1262/102 2.5
+granite4:micro named    0  12   0   0  (12) | 1.57s 1311/109 2.6
+
+## where the ID came from (dep, base, writes sharing a reply with their create call)
+llama3.2:3b {'returned': 25, 'never_issued': 49} conversations 39
+qwen2.5:1.5b {'returned': 36, 'never_issued': 26} conversations 32
+granite4:micro {} conversations 0
+
+misfiled base dep: 29 with no failed tool call: 28
+
+## what each signal would have flagged (all unpatched conversations; flagged conversations by kind and verdict)
+conversations 320 misfiled 33 {'dep': 29, 'pron': 3, 'mix': 1}
+a tool call failed                 flagged  71  misfiled among them  1/33  correct among them 1
+    {'dep/extra': 1, 'dep/incomplete': 53, 'dep/misfiled': 1, 'ind/incomplete': 2, 'mix/incomplete': 9, 'pron/incomplete': 4, 'pron/correct': 1}
+origin=returned                    flagged 181  misfiled among them 33/33  correct among them 130
+    {'dep/extra': 1, 'dep/incomplete': 9, 'dep/misfiled': 29, 'ind/incomplete': 2, 'mix/correct': 54, 'pron/correct': 25, 'mix/incomplete': 3, 'pron/extra': 2, 'dep/correct': 51, 'pron/misfiled': 3, 'mix/extra': 1, 'mix/misfiled': 1}
+origin=returned and with_create    flagged 102  misfiled among them 29/33  correct among them 67
+    {'dep/extra': 1, 'dep/misfiled': 29, 'mix/correct': 47, 'pron/correct': 20, 'dep/incomplete': 2, 'mix/incomplete': 1, 'pron/extra': 2}
+
+## wrong-place writes per variant and kind, all models (n)
+dep {'base': '29/178', 'rule': '34/175', 'swap': '1/179', 'named': '5/179'}
+mix {'base': '1/70', 'rule': '2/71', 'swap': '46/72', 'named': '1/72'}
+pron {'base': '3/36', 'rule': '0/36', 'swap': '23/35', 'named': '30/36'}
+
+origins over every run: {'returned': 1204, 'never_issued': 420}

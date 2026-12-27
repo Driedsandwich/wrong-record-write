@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The write worked. The guest went to the wrong event.</title>
+<meta name="description" content="Replay __COUNT__ recorded agent conversations and see where each write really landed.">
+<meta property="og:title" content="The write worked. The guest went to the wrong event.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://driedsandwich.github.io/wrong-record-write/">
+<meta property="og:description" content="Replay recorded AI agent conversations and see where each write really landed.">
+<meta property="og:image" content="https://driedsandwich.github.io/wrong-record-write/cover.png"><meta property="og:image:alt" content="An empty brunch room beside a car repair garage where the brunch guest stands, with a row of check marks leading to the garage.">
+<style>
+:root{--ink:#14181f;--mute:#5a6472;--line:#d5dae1;--soft:#f1f3f6;--bad:#b3261e;--badbg:#fdeceb;--good:#0b57a4;--goodbg:#e8f1fb}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 12px;max-width:20ch;text-wrap:balance}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:0;max-width:68ch}.lead{font-size:18px;color:var(--mute)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:32px 0 20px;padding:18px 0;border-block:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>b{flex:0 0 92px;font-size:14px;font-weight:600;color:var(--mute)}
+button,select{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid #8b95a3;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+select{flex:1 1 280px;min-width:0;max-width:640px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,select:focus-visible,td button:focus-visible{outline:3px solid var(--good);outline-offset:2px}
+.flow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px}
+.said{margin:0 0 18px;padding-left:14px;border-left:3px solid var(--line)}
+.said small,.lab{display:block;font-size:13px;color:var(--mute)}
+.said.old{color:var(--mute)}
+.said.req{border-color:var(--ink);font-size:19px}
+.span{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.span code{font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.ok{font-size:13px;font-weight:600;color:#1d6b3a}.err{font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline}
+.to{grid-column:2/-1;font-size:14px;color:var(--mute)}
+.to b{color:var(--good)}.to b.x{color:var(--bad)}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0;font-size:17px}
+.card ul{list-style:none;margin:8px 0 0;padding:0}.card li{padding:3px 0}
+.in-bad{color:var(--bad);font-weight:600}.in-miss{color:var(--mute);text-decoration:line-through}
+.verdict{padding:14px 16px;border-radius:8px;margin-bottom:16px;font-weight:600;background:var(--badbg);color:var(--bad)}
+.verdict.correct{background:var(--goodbg);color:var(--good)}
+section{margin-top:56px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:860px;margin-top:16px;font-variant-numeric:tabular-nums}
+th{font-size:14px;text-align:left;font-weight:600;padding:8px}td{padding:4px 8px;border-top:1px solid var(--line)}
+td button{display:block;width:100%;border-color:transparent;padding:6px;text-align:left;min-height:56px}td button:hover{border-color:#8b95a3}
+.stack{display:flex;height:12px;gap:2px;margin-bottom:4px}.stack i{display:block}
+.c{background:var(--good)}.m{background:var(--bad)}.o{background:#c3cad4}
+.num{font-size:13px}.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px}
+footer{margin-top:48px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){main{padding:28px 16px 48px}.flow{grid-template-columns:minmax(0,1fr);gap:20px}.row>b{flex-basis:100%}}
+</style>
+</head>
+<body><main>
+<h1>The write worked. The guest went to the wrong event.</h1>
+<p class="lead">These are recorded runs of a small home assistant. Change the fix and watch where the guests land.</p>
+<div class="bar">
+ <div class="row"><b>Fix</b><span class="row" id="v" role="group" aria-label="Fix"></span></div>
+ <div class="row"><b>Model</b><span class="row" id="m" role="group" aria-label="Model"></span></div>
+ <div class="row"><b><label for="t">Request</label></b><select id="t"></select></div>
+ <div class="row"><b>Repeat</b><span class="row" id="r" role="group" aria-label="Repeat"></span></div>
+</div>
+<div class="flow" aria-live="polite"><div id="left"></div><div id="right"></div></div>
+<section><h2 id="th"></h2><p>Each cell counts recorded runs. Press one to replay a run from it.</p>
+<div class="key"><span><i class="c"></i>right</span><span><i class="m"></i>written to the wrong thing</span><span><i class="o"></i>incomplete, or something extra was made</span></div>
+<div class="row" id="k" role="group" aria-label="Kind of request" style="margin-top:14px"></div>
+<div class="scroll"><table id="tab"></table></div></section>
+<footer>Runs were made on one computer with small open models. Scores come from the final database, not from the model's answer. Made with AI assistance.</footer>
+</main>
+<script>
+const D=/*DATA*/null,$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const low=x=>String(x).toLowerCase().replace(/^[ ."']+|[ ."']+$/g,"").replace(/\s+/g," ");
+const VN=["No fix","Prompt instruction","Always the new ID","New ID unless the old thing is named"],KN={dep:"New thing, then fill it",mix:"Old thing, by name",pron:"Old thing, \"that list\"",ind:"No ID needed"};
+const VERD={correct:"● Right. The database matches the request.",misfiled:"▲ Wrong place. The write worked, on something else.",incomplete:"■ Incomplete. Something asked for never happened.",extra:"■ Extra. Something nobody asked for was made."};
+const S={v:0,m:0,t:11,r:0,k:"dep"};
+// a link such as #m=2&v=3&t=32&r=0 opens one run
+const fromHash=()=>{const q=new URLSearchParams(location.hash.slice(1));for(const f of "mvtr"){const n=q.get(f);if(n!==null&&/^\d+$/.test(n))S[f]=+n}
+ if(!D.tasks[S.t]||!D.models[S.m]||!VN[S.v]||S.r>2)Object.assign(S,{v:0,m:0,t:11,r:0});S.k=D.tasks[S.t].kind};
+const key=(m,v,t,r)=>[m,v,t,r].join("/");
+function group(id,names,field,after){$(id).innerHTML="";names.forEach(([val,n])=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",S[field]===val);b.onclick=()=>{S[field]=val;if(after)after();draw()};$(id).append(b)})}
+function draw(){
+ history.replaceState(null,"",`#m=${S.m}&v=${S.v}&t=${S.t}&r=${S.r}`);
+ group("v",VN.map((n,i)=>[i,n]),"v");group("m",D.models.map((n,i)=>[i,n]),"m");group("r",[[0,"1"],[1,"2"],[2,"3"]],"r");
+ group("k",Object.entries(KN),"k");$("t").value=S.t;
+ const T=D.tasks[S.t],R=D.runs[key(S.m,S.v,S.t,S.r)];
+ const talk=`<p class="said old"><small>First message</small>${E(T.first)}</p><p class="said req"><small>Second message</small>${E(T.second)}</p>`;
+ if(!R){$("left").innerHTML=talk;$("right").innerHTML="<p>This run was left out because the first message already failed. Pick another repeat.</p>"}
+ else{
+  const [verdict,calls,answer,db]=R,byId=Object.fromEntries(db.map(d=>[d[1],d[0]]));
+  const want=T.want,spans=calls.map(([step,tool,a,origin,error,sw])=>{
+   const id=a.list_id??a.event_id,what=a.text??a.person;let to="";
+   if(id!==undefined&&!tool.startsWith("create")){
+    const src=origin==="never_issued"?"an ID no tool ever returned":byId[id]?`the ID of ${byId[id]}`:"an ID from an earlier step";
+    if(error)to=`Model wrote ${E(src)}. Refused.`;
+    else if(sw){const at=db.find(d=>d[1]!==id&&d[2].some(x=>low(x)===low(what))),right=at&&(want[at[0]]||[]).some(x=>low(x)===low(what));to=`Model wrote ${E(src)}. The fix replaced it.`+(at?` Landed in <b class="${right?"":"x"}">${right?"●":"▲"} ${E(at[0])}</b>`:"")}
+    else{const right=(want[byId[id]]||[]).some(x=>low(x)===low(what));to=`Model wrote ${E(src)}. Landed in <b class="${right?"":"x"}">${right?"●":"▲"} ${E(byId[id]||id)}</b>`}}
+   const show=Object.entries(a).map(([k,v])=>`${k}: ${typeof v==="string"?v:JSON.stringify(v)}`).join(", ");
+   return `<div class="span"><span class="lab">reply ${step+1}</span><code>${E(tool)}(${E(show)})</code><span class="${error?"err":"ok"}">${error?"✕ error":"✓ ok"}</span>${to?`<div class="to">${to}</div>`:""}</div>`}).join("");
+  $("left").innerHTML=talk+`<span class="lab">Tool calls, in order</span>${spans||"<p>The model called no tool.</p>"}<p class="said" style="margin-top:18px"><small>What the assistant told the user</small>${E(answer)||"(nothing)"}</p>`;
+  
+  $("right").innerHTML=`<div class="verdict ${verdict}">${VERD[verdict]}</div><span class="lab" style="margin-bottom:8px">What is really in the database</span>`+
+   db.map(([n,id,items])=>{const w=want[n]||[],miss=w.filter(x=>!items.some(y=>low(y)===low(x)));
+    return `<div class="card"><h3>${E(n)}</h3><span class="lab">${E(id)}</span><ul>${items.map(x=>w.some(y=>low(y)===low(x))?`<li>● ${E(x)}</li>`:`<li class="in-bad">▲ ${E(x)} does not belong here</li>`).join("")}${miss.map(x=>`<li><span class="in-miss">${E(x)}</span> missing</li>`).join("")}${items.length+miss.length?"":"<li class=lab>empty, as asked</li>"}</ul></div>`}).join("")+
+   Object.keys(want).filter(n=>!db.some(d=>d[0]===n)).map(n=>`<div class="card"><h3 class="in-miss">${E(n)}</h3>never made</div>`).join("");
+ }
+ $("th").textContent="All runs: "+KN[S.k].toLowerCase();
+ $("tab").innerHTML="<thead><tr><th>Model</th>"+VN.map(n=>`<th>${n}</th>`).join("")+"</tr></thead>"+D.models.map((mn,m)=>`<tr><th scope="row">${mn}</th>`+VN.map((_,v)=>{
+  const c={correct:0,misfiled:0,other:0};let pick={};D.tasks.forEach((t,i)=>{if(t.kind===S.k)for(let r=0;r<3;r++){const q=D.runs[key(m,v,i,r)];if(q){const g=q[0] in c?q[0]:"other";c[g]++;pick[g]??=[i,r]}}});
+  const n=c.correct+c.misfiled+c.other,best=pick.misfiled&&v!==3?pick.misfiled:pick.correct||pick.misfiled||pick.other;
+  return `<td><button data-go="${[m,v,...best]}" aria-label="${mn}, ${VN[v]}: ${c.correct} of ${n} right, ${c.misfiled} in the wrong place, ${c.other} other"><span class="stack">${[["c",c.correct],["m",c.misfiled],["o",c.other]].filter(x=>x[1]).map(x=>`<i class="${x[0]}" style="flex:${x[1]}"></i>`).join("")}</span><span class="num">${c.correct} of ${n} right, ${c.misfiled} wrong place</span></button></td>`}).join("")+"</tr>").join("");
+}
+$("t").innerHTML=Object.entries(KN).map(([k,n])=>`<optgroup label="${n}">${D.tasks.map((t,i)=>t.kind===k?`<option value="${i}">${E(t.second)}</option>`:"").join("")}</optgroup>`).join("");
+$("t").onchange=e=>{S.t=+e.target.value;S.k=D.tasks[S.t].kind;draw()};
+$("tab").onclick=e=>{const b=e.target.closest("[data-go]");if(!b)return;[S.m,S.v,S.t,S.r]=b.dataset.go.split(",").map(Number);draw();document.querySelector(".bar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+fromHash();draw();onhashchange=()=>{fromHash();draw()};
+</script></body></html>
